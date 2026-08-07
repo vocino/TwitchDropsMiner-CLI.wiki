@@ -37,6 +37,7 @@ Leave it running or install as a service: `tdm service install --user --autostar
 | Fix “stale lock”, “no channels”, 401, GQL 400 | [[Troubleshooting]] |
 | Ship a fix, bump version, publish | [[Development]] |
 | Quick answers | [[FAQ]] |
+| See every command, flags, examples | [[CLI-Reference]] |
 
 ---
 
@@ -49,5 +50,6 @@ Inventory (GQL) -> filter wanted games (`priority` + `priorityMode`) -> GameDire
 - **Wiki (here)** — user-facing, hand-edited, always current. This is the front door.
 - **Repo `docs/`** — source docs (`parity.md`, `ops/*.md`) kept in sync via automation — see [[Development]].
 - **When you change code or `docs/`**, update the matching wiki page in the same PR. A `wiki.yml` workflow can auto-sync `wiki/` -> `*.wiki.git`.
+- **Full command reference** is at [[CLI-Reference]] — grouped Core / Auth / Config & Games / Service & Logs / Observability / Strategy. Auto-synced from `src/cli/`.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.1 — 2026-08-07*
