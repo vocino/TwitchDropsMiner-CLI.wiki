@@ -13,7 +13,7 @@ npx tdm run --dry-run --verbose
 ```
 
 - Node `>=22.14.0` (engines). Provenance needs this floor.
-- Upstream: `https://github.com/DevilXD/TwitchDropsMiner` (remote `upstream`), hashes + `SPECIAL_GAME_IDS` + spade parity tracked via `docs/parity.md` and daily fetch to `/tmp/upstream-pyminer`.
+- Upstream ref: `https://github.com/DevilXD/TwitchDropsMiner` — hashes + `SPECIAL_GAME_IDS` + spade shape compared via daily fetch to `/tmp/upstream-pyminer` for drift detection.
 
 ## Branch & commits
 
