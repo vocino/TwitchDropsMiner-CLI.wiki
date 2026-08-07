@@ -1,6 +1,6 @@
 # Architecture
 
-How the CLI mirrors [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner) headlessly. Parity file: repo `docs/parity.md` — this page is the readable summary.
+How the CLI works under the hood — module map, GQL ops, PubSub pool, inventory chains, spade beacons.
 
 ## Stack
 
@@ -37,50 +37,29 @@ src/cli/           index + 14 commands (run, auth, status, config, games, doctor
 | DropCampaignDetails | `039277…` | `campaignDetails` | Campaign detail enrichment |
 | ChannelPointsContext | `374314…` | `channelPoints` | Aux (parity, not used for points) |
 
-Hashes pinned in `src/integrations/gqlOperations.ts`; overrides via `config.gqlHashOverrides` when Twitch rotates them. Upstream source of truth: DevilXD `TwitchDropsMiner/constants.py` + `twitch_gql/` — daily `tdm-dev-loop` fetches upstream `/tmp/upstream-pyminer` for comparison.
+Hashes pinned in `src/integrations/gqlOperations.ts`; overrides via `config.gqlHashOverrides` when Twitch rotates them. Upstream reference for hash origins: DevilXD `TwitchDropsMiner/constants.py` — daily `tdm-dev-loop` fetches upstream to `/tmp/upstream-pyminer` for comparison.
 
 ## PubSub pool & channel scale
 
-Upstream: `MAX_WEBSOCKETS=8`, `WS_TOPICS_LIMIT=50` → `MAX_TOPICS=398` → `MAX_CHANNELS=199`.
+Upstream shape: `MAX_WEBSOCKETS=8`, `WS_TOPICS_LIMIT=50` → `MAX_TOPICS=398` → `MAX_CHANNELS=199`.
 
 CLI `src/integrations/twitchPubSub.ts` shards into `SingleSocket` instances — new socket at 50 topics, shrinks when under-utilized. Per channel 2 topics: `video-playback-by-id` + `broadcast-settings-update`. Base topics: `user-drop-events` + `onsite-notifications`. `getSocketCount()`, `getMaxChannels()==199`. PubSub also drives `channelSwitchesTotal` and `pubsubConnected`.
 
 ## Inventory & chains
 
-`src/domain/inventory.ts` — upstream `preconditions_met` / `_can_earn_within` / 24h claim window:
+`src/domain/inventory.ts` — precondition chain logic:
 
 - `preconditionsMet` — all `preconditionDropIds` claimed.
 - `baseEarnConditions` — `preconditionsMet` plus campaign benefits / chain participation.
 - `canEarnWithin(stamp)` — `baseEarnConditions && endsAt > now && startsAt < stamp`.
 - 24h post-campaign window for `ClaimDrop`; chain tests ensure drop 2 blocked until drop 1 claimed.
 
-Special games `SPECIAL_GAME_IDS = {509663, 509672}` (IRL — `src/core/constants.ts:isSpecialGameId`) can earn watching **any** game (upstream b5e1993).
+Special games `SPECIAL_GAME_IDS = {509663, 509672}` (IRL — `src/core/constants.ts:isSpecialGameId`) can earn watching **any** game.
 
 ## Spade beacon
 
-`src/integrations/twitchSpade.ts` — minute-watched POST to `spade.twitch.tv` (or `buildSpadeGqlPayload()` gzip+b64 GQL alternative). Payload mirrors upstream `channel.py`:
+Spade payload: `game`, `game_id`, `client_time`, `is_live`, `minutes_logged`, `device_id` (20 char hex), `browser_id` (HMAC), `hours_watched` cycle. 59s tick, no video. Endpoint `https://spade.twitch.tv/track` with `X-Device-Id`.
 
-```json
-{ "broadcast_id":"…", "channel_id":"456", "channel":"login", "client_time":"…Z", "game":"WoW", "game_id":"12345", "hidden":false, "is_live":true, "live":true, "location":"channel", "logged_in":true, "minutes_logged":1, "muted":false, "user_id":"789" }
-```
+---
 
-`broadcast_id` from directory `node.id`, escalated via `GetStreamInfo` for fidelity. Interval `WATCH_INTERVAL_MS=59_000` (`src/core/constants.ts`), backoff per game on `CaptchaRequired` (5m keep-channel).
-
-## Watch loop & state machine
-
-- `src/core/watchLoop.ts` — 59s tick, spade POST, progress check, claim.
-- `src/core/miner.ts` — orchestrator (inventory → wanted games → channelService → watchLoop → PubSub → maintenance).
-- `src/core/stateMachine.ts` — `WATCHING` / `MAINTENANCE` / idle, session file `~/.local/state/tdm/session.json` read by `tdm status`.
-- `src/core/maintenance.ts` — hourly inventory refresh + campaign start/end timers.
-
-## Config & device
-
-- `src/config/schema.ts` — `ConfigSchema` (zod) — `priority`, `priorityMode`, `exclude`, `proxy`, `channelFetchConcurrency`, `gqlHashOverrides`, `webhooks`, etc. See [[Configuration]].
-- `src/state/deviceStore.ts` — persistent 32-hex `deviceId` + 16-hex `sessionId` → `X-Device-Id` / `Client-Session-Id` headers (upstream `unique_id` cookie).
-
-## Tests & guards
-
-- `npm test` → `tsc` + `node --test dist/tests/index.js` — 58+ tests (`src/tests/unit`, `parity`, `integration`): spade payload, inventory chains, PubSub pool, hash pinning.
-- Guards: `~/.hermes/scripts/oss-master-guard.sh` + repo `.github/workflows/security.yml` scan private subnets / secrets before push. Commit identity `Travis Vocino <travis@vocino.com>` per `.mailmap`.
-
-*Last synced: 0.6.1 — 2026-08-06*
+*Technical parity notes reference the original Python implementation where helpful, but this codebase stands alone. See [[Development]] for how we track upstream hash rotations.*

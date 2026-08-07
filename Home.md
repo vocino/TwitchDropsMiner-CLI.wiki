@@ -1,8 +1,8 @@
 # TwitchDropsMiner-CLI Wiki
 
-Headless, npm-installable CLI rewrite of [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner) — mine Twitch Drops on a server with no browser, no GPU, no video stream.
+Headless, npm-installable CLI that mines Twitch Drops on a server. No browser, no GPU, no video stream.
 
-**Current:** `0.6.1` · Node `>=22.14.0` · GQL synced `2026-07-30` · Parity [[Architecture]] · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
+**Current:** `0.6.1` · Node `>=22.14.0` · GQL synced `2026-07-30` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
 
 ---
 
@@ -45,11 +45,10 @@ Leave it running or install as a service: `tdm service install --user --autostar
 
 Inventory (GQL) -> filter wanted games (`priority` + `priorityMode`) -> GameDirectory per wanted game (live, drops-enabled channels, viewer-sorted) -> pick top channel -> minute-watched beacons to Twitch spade (no video) -> PubSub `user-drop-events` + `CurrentDrop` GQL keep minutes in sync -> auto-claim via `ClaimDrop` GQL within the 24h window -> hourly inventory refresh + campaign timers drive rotation. Details: [[Running-the-Miner]] and [[Architecture]].
 
-### Wiki vs repo docs
+---
 
-- **Wiki (here)** — user-facing, hand-edited, always current. This is the front door.
-- **Repo `docs/`** — source docs (`parity.md`, `ops/*.md`) kept in sync via automation — see [[Development]].
-- **When you change code or `docs/`**, update the matching wiki page in the same PR. A `wiki.yml` workflow can auto-sync `wiki/` -> `*.wiki.git`.
-- **Full command reference** is at [[CLI-Reference]] — grouped Core / Auth / Config & Games / Service & Logs / Observability / Strategy. Auto-synced from `src/cli/`.
+### Credits
+
+Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use — different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
 
 *Last synced: 0.6.1 — 2026-08-07*
