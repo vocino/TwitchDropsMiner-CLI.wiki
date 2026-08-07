@@ -59,32 +59,28 @@ Example homelab two-loop setup:
 - **`tdm-auto-update` daily 06:00** (`no_agent`, `tdm-auto-update.sh` v3) — `fetch origin`, fast-forward `main`, `npx tsc --outDir dist`, `rsync dist/` → npm-global, detached `systemd-run` restart, probes `/health` + `/metrics` + `tdm doctor --json`. Silent unless drift.
 - **`tdm-active-dev` daily 10:00** (LLM, `tdm-dev-loop.sh` gatherer → `/tmp/tdm-dev-loop-health-*.json`) — audits logs/metrics/doctor, checks parity (hashes, `SPECIAL_GAME_IDS`, `MAX_CHANNELS`, ACL, PubSub), codes fix, tests 58+, guard → push `main` → restart → verify. The active-dev loop for this repo — other repos offloaded separately.
 
-## Wiki sync
+## Wiki
 
-**Rule from V (2026-08-06):** wiki is the user-facing front door — when anything updates, update the wiki to match. Repo `docs/` stays the source of truth for some pages (`parity.md`, `ops/*.md`) and the wiki is the readable edition.
+The wiki lives in **its own git** — not in the main repo. That’s the whole point.
 
-Best practices (GitHub wiki = a separate git repo at `https://github.com/vocino/TwitchDropsMiner-CLI.wiki.git`, branch `master`, markdown only):
-
-- Pages are `*.md` at repo root — `Home.md` is the landing; `_Sidebar.md` and `_Footer.md` are special (sidebar + footer). Link with `[[Page-Name]]` or `[[Label|Page-Name]]` — filename is `Page-Name.md` (hyphens, not spaces).
-- Keep wiki edits **in the same PR** as the code/`docs/` change they document. Don’t let the wiki lag main.
-- Option A (manual, fine for now): clone wiki → edit → commit as `Travis Vocino` → push `master`.
+- **Wiki repo:** `https://github.com/vocino/TwitchDropsMiner-CLI.wiki.git` (branch `master`, markdown only)
+- **Pages are `*.md` at the repo root** — `Home.md` is the landing; `_Sidebar.md` and `_Footer.md` are special (sidebar + footer). Link with `[[Page-Name]]` or `[[Label|Page-Name]]` — filename is `Page-Name.md` (hyphens, not spaces).
+- **Clone and edit:**
 
   ```bash
   git clone https://github.com/vocino/TwitchDropsMiner-CLI.wiki.git /tmp/tdm-wiki
-  # edit Home.md etc.
+  # edit Home.md, Architecture.md, etc.
   git -C /tmp/tdm-wiki add -A && git -C /tmp/tdm-wiki commit -m "docs(wiki): sync ..."
-  git -C /tmp/tdm-wiki push origin master
+  git -C /tmp/tdm-wiki push origin master  # SSH as vocino (git@github.com:vocino/TwitchDropsMiner-CLI.wiki.git)
   ```
 
-- Option B (automation — wiring below): keep wiki sources in repo `wiki/*.md` and let `.github/workflows/wiki.yml` push to `*.wiki.git` on changes to `wiki/**` or `docs/**`. So a docs PR auto-updates the live wiki without a second clone.
+- **When you update code or `docs/`**, update the matching wiki page in the same sitting — don’t let the wiki lag main. Repo `docs/` (`parity.md`, `ops/*.md`) is the deep reference; the wiki is the user-facing front door.
+- **Identity:** commits as `Travis Vocino <travis@vocino.com>`.
 
-### Amendment — optimal development (from V)
+### Keeping the wiki easy to keep correct
 
-V asks for a **clear procedure for efficient development going forward** and for the wiki **to be easy to keep correct**. The recipe:
-
-1. Treat `wiki/*.md` + `docs/*.md` as a single docs PR — one branch, one commit message `docs(wiki): ...` that touches both.
-2. Let `wiki.yml` sync to `*.wiki.git` automatically — never edit the wiki repo directly except for hot-fixes.
-3. Add a `wiki:check` CI job that fails if `wiki/` and `docs/parity.md` drift (hash table mismatch) or if pages are missing.
-4. Keep wiki pages short and command-first — the wiki is onboarding; `docs/ops/*.md` is deep ops. Cross-link, don’t duplicate.
+1. One docs change → one wiki edit — update the wiki page that covers it (same branch/PR on the *main* repo is fine to mention it, but the wiki edit itself is a commit to `*.wiki.git`).
+2. Keep wiki pages short and command-first — onboarding; `docs/ops/*.md` is deep ops. Cross-link, don’t duplicate.
+3. Every page ends with `Last synced: X.Y.Z — YYYY-MM-DD` — bump it when you edit.
 
 *Last synced: 0.6.1 — 2026-08-06*
