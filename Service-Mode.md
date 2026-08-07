@@ -73,7 +73,7 @@ tdm service uninstall --user   # disables + removes unit
 
 ## Metrics with the service
 
-The homelab standard is port `9098` on `0.0.0.0` (same as the Zetatech host so Glance/Prometheus can scrape):
+The homelab standard is port `9098` on `0.0.0.0` (so Glance/Prometheus can scrape):
 
 ```bash
 curl -s http://127.0.0.1:9098/health  | jq   # watchingChannelLogin, watchingGame, minutesPerGame, pubsubConnected
@@ -106,6 +106,6 @@ systemctl --user restart tdm
 tdm doctor --json | jq
 ```
 
-Zetatech’s `tdm-auto-update` (daily 06:00) does fetch → build → rsync `dist/` → `systemd-run` detached restart → health probes. See [[Development#auto-update]].
+`tdm-auto-update` (daily 06:00) — fetch → build → rsync `dist/` → `systemd-run` detached restart → health probes.
 
 *Last synced: 0.6.1 — 2026-08-06*

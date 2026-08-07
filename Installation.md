@@ -68,7 +68,7 @@ tdm --version
 systemctl --user restart tdm   # if running as a service
 ```
 
-Push-to-main also triggers the repo updater if you run from source (`git pull && npm run build`). Zetatech homelab auto-updates daily 06:00 via `tdm-auto-update` (fetch → build → restart). See [[Development#auto-update]].
+Push-to-main also triggers the repo updater if you run from source (`git pull && npm run build`). Homelab auto-updates daily 06:00 via `tdm-auto-update` (fetch → build → restart).
 
 ## Uninstall
 

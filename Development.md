@@ -19,7 +19,7 @@ npx tdm run --dry-run --verbose
 
 - **Main is the release branch** — push to `main` publishes (see below). Feature branches → PR → squash/merge.
 - **Conventional Commits + release-please:** `fix:` → PATCH, `feat:` → MINOR, `feat!:` / `BREAKING CHANGE:` → MAJOR (MINOR while `0.y.z`). Tag `vX.Y.Z` also publishes.
-- **Identity:** `Travis Vocino <travis@vocino.com>` — `.mailmap` enforces it; no `Co-authored-by` trailers in public.
+- **Identity:** `Travis Vocino <travis@vocino.com>` — `.mailmap` enforces it; no AI attribution trailers in public commits.
 - **Guard before every push:** `~/.hermes/scripts/oss-master-guard.sh <repo>` — blocks `192.168.4/5/6.x`, `op://`, `ghp_`, `~/.hermes`, etc. CI `security.yml` re-scans PRs.
 
 ## Testing
@@ -54,10 +54,10 @@ Current: `0.6.1`.
 
 ## Auto-update (homelab)
 
-Zetatech host runs two loops (see host `STACK.md`):
+Example homelab two-loop setup:
 
 - **`tdm-auto-update` daily 06:00** (`no_agent`, `tdm-auto-update.sh` v3) — `fetch origin`, fast-forward `main`, `npx tsc --outDir dist`, `rsync dist/` → npm-global, detached `systemd-run` restart, probes `/health` + `/metrics` + `tdm doctor --json`. Silent unless drift.
-- **`tdm-active-dev` daily 10:00** (LLM, `tdm-dev-loop.sh` gatherer → `/tmp/tdm-dev-loop-health-*.json`) — audits logs/metrics/doctor, checks parity (hashes, `SPECIAL_GAME_IDS`, `MAX_CHANNELS`, ACL, PubSub), codes fix, tests 58+, guard → push `main` → restart → verify. The sole OSS active-dev loop on Zetatech — other `oss/*` repos offloaded.
+- **`tdm-active-dev` daily 10:00** (LLM, `tdm-dev-loop.sh` gatherer → `/tmp/tdm-dev-loop-health-*.json`) — audits logs/metrics/doctor, checks parity (hashes, `SPECIAL_GAME_IDS`, `MAX_CHANNELS`, ACL, PubSub), codes fix, tests 58+, guard → push `main` → restart → verify. The active-dev loop for this repo — other repos offloaded separately.
 
 ## Wiki sync
 
