@@ -41,7 +41,7 @@ Leave it running or install as a service: `tdm service install --user --autostar
 
 ---
 
-### How mining works (one paragraph)
+### How it works
 
 It fetches your inventory, filters to your `priority` games, finds live channels per game, picks the best one, then sends minute-watched beacons to Twitch spade (no video). PubSub + `CurrentDrop` keep progress fresh. When a drop is eligible it claims it (24h window). Inventory refreshes every 15 min, with a 5-min claim sweep and campaign timers in between. [[Running-the-Miner]] and [[Architecture]] have the details.
 
