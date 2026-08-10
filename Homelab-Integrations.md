@@ -57,7 +57,9 @@ Scrape `http://host:9098/metrics` — see [[Observability#2-metrics-server-prome
 
 ## Glance dashboard
 
-Live card with watching channel, per-drop progress bars, remaining minutes — see [[Observability#glance-widget]] and `docs/examples/glance-tdm-widget.yml`.
+![Twitch Drops Miner live Glance card — watching jay3 on Marvel Rivals](https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docs/assets/glance-widget.png)
+
+Live card: watching channel, per-drop progress bars, minutes left, plus claimed / campaign counters. Template + progress-bar example at `examples/glance-tdm-widget.yml` — also see [[Observability#glance-widget]].
 
 ## Export → your own analysis
 

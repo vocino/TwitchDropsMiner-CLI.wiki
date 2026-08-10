@@ -77,7 +77,9 @@ PromQL: `twitch_drops_watching`, `twitch_drops_minutes_total`, `twitch_drops_cla
 
 ### Glance widget
 
-TDM exposes `/status` + `/drops` so [glanceapp/glance](https://github.com/glanceapp/glance) `custom-api` widgets can render a live card with Go templates. Full styled example with progress bars at `docs/examples/glance-tdm-widget.yml`:
+![Twitch Drops Miner Glance card — watching, progress, remaining](https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docs/assets/glance-widget.png)
+
+TDM exposes `/status` + `/drops` so [glanceapp/glance](https://github.com/glanceapp/glance) `custom-api` widgets can render a live card with Go templates. Full example is in `examples/glance-tdm-widget.yml` — see [[Homelab-Integrations#glance-dashboard]] for the styled version:
 
 ```yaml
 - type: custom-api
