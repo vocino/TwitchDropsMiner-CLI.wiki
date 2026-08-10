@@ -16,7 +16,7 @@ tdm doctor
 Pin a version:
 
 ```bash
-npm install -g twitchdropsminer-cli@0.6.1
+npm install -g twitchdropsminer-cli@0.6.2
 ```
 
 ## From GitHub (same CLI, no npm)
@@ -78,4 +78,4 @@ npm uninstall -g twitchdropsminer-cli
 # optional: rm -rf ~/.config/tdm ~/.local/state/tdm
 ```
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

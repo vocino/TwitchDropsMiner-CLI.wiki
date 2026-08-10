@@ -23,11 +23,13 @@ tdm run --metrics-port 9098 --metrics-host 0.0.0.0   # expose observability
 5  Pick top channel (priority + viewers), refresh slug via SlugRedirect (1f0300..) when needed
 6  Beacon minute-watched → spade.twitch.tv (full payload: game, game_id, client_time, is_live, minutes_logged, …)
 7  Progress via PubSub user-drop-events + CurrentDrop GQL (4d06b7..); claim via ClaimDrop GQL (a455de..)
-8  Hourly inventory refresh + campaign start/end timers → re-fetch channels & rotate
+8  15-min inventory refresh + 5-min claimable sweep + campaign start/end timers → re-fetch + claim
    Special games (IDs 509663, 509672 — IRL) can earn watching ANY game.
 ```
 
 No video stream is ever played — only the beacon.
+
+Claims don't wait an hour anymore. Since 0.6.2 it refreshes inventory every 15 min and sweeps for claimables every 5 min. If PubSub says you hit 100% but the drop still has no instance ID, it pulls inventory immediately instead of sitting idle.
 
 ## Dry-run
 
@@ -61,4 +63,4 @@ tdm run --dry-run --verbose
 
 Pino logger (`src/core/runtime.ts`). `TDM_LOG_LEVEL=debug` when `--verbose`. Without it, `info` + `warn` + errors only.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

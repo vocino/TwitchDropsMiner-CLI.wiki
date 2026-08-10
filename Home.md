@@ -2,11 +2,11 @@
 
 Headless, npm-installable CLI that mines Twitch Drops on a server. No browser, no GPU, no video stream.
 
-**Current:** `0.6.1` · Node `>=22.14.0` · GQL synced `2026-07-30` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
+**Current:** `0.6.2` · Node `>=22.14.0` · GQL synced `2026-07-30` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
 
 ---
 
-### 60-second quick start
+### Quick start
 
 ```bash
 npm install -g twitchdropsminer-cli
@@ -43,7 +43,7 @@ Leave it running or install as a service: `tdm service install --user --autostar
 
 ### How mining works (one paragraph)
 
-Inventory (GQL) -> filter wanted games (`priority` + `priorityMode`) -> GameDirectory per wanted game (live, drops-enabled channels, viewer-sorted) -> pick top channel -> minute-watched beacons to Twitch spade (no video) -> PubSub `user-drop-events` + `CurrentDrop` GQL keep minutes in sync -> auto-claim via `ClaimDrop` GQL within the 24h window -> hourly inventory refresh + campaign timers drive rotation. Details: [[Running-the-Miner]] and [[Architecture]].
+It fetches your inventory, filters to your `priority` games, finds live channels per game, picks the best one, then sends minute-watched beacons to Twitch spade (no video). PubSub + `CurrentDrop` keep progress fresh. When a drop is eligible it claims it (24h window). Inventory refreshes every 15 min, with a 5-min claim sweep and campaign timers in between. [[Running-the-Miner]] and [[Architecture]] have the details.
 
 ---
 
@@ -51,4 +51,4 @@ Inventory (GQL) -> filter wanted games (`priority` + `priorityMode`) -> GameDire
 
 Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use — different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
 
-*Last synced: 0.6.1 — 2026-08-07*
+*Last synced: 0.6.2 — 2026-08-10*

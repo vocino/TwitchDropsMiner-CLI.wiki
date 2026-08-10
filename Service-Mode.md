@@ -108,4 +108,4 @@ tdm doctor --json | jq
 
 `tdm-auto-update` (daily 06:00) — fetch → build → rsync `dist/` → `systemd-run` detached restart → health probes.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

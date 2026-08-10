@@ -50,7 +50,7 @@ git push --follow-tags
 # or: gh workflow run "Publish to npm"
 ```
 
-Current: `0.6.1`.
+Current: `0.6.2`.
 
 ## Auto-update (homelab)
 
@@ -83,4 +83,4 @@ The wiki lives in **its own git** — not in the main repo. That’s the whole p
 2. Keep wiki pages short and command-first — onboarding; `docs/ops/*.md` is deep ops. Cross-link, don’t duplicate.
 3. Every page ends with `Last synced: X.Y.Z — YYYY-MM-DD` — bump it when you edit.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

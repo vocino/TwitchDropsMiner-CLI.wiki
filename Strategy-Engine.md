@@ -70,4 +70,4 @@ systemctl --user restart tdm
 tdm drops --game "Top Game"
 ```
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

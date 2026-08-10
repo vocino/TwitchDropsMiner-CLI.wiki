@@ -1,12 +1,12 @@
 # Getting Started
 
-The path from zero to farming. Five minutes.
+From install to farming in a few minutes.
 
 ## 1. Install
 
 ```bash
 npm install -g twitchdropsminer-cli
-tdm --version          # 0.6.1
+tdm --version          # 0.6.2
 tdm doctor             # env + auth + GQL sanity — run this first
 ```
 
@@ -102,4 +102,4 @@ Validation playbook: [[Development]] / repo `docs/ops/drops-validation.md`.
 - Watch dashboards — [[Observability]]
 - Optimize order — [[Strategy-Engine]]
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

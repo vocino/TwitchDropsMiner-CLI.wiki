@@ -15,7 +15,7 @@ src/auth/          deviceAuth, sessionManager, cookieImport, tokenImport, valida
 src/config/        schema (zod), store (XDG load/save, 600)
 src/integrations/  gqlClient, gqlOperations (11 ops + hashes), httpClient, twitchPubSub (pool), twitchSpade (beacon)
 src/domain/        inventory (preconditionsMet, baseEarnConditions, canEarnWithin), channel
-src/core/          miner (orchestrator), watchLoop (59s tick), channelService (slug+directory), stateMachine, maintenance (hourly + timers), runtime (pino + lock), constants
+src/core/          miner (orchestrator), watchLoop (59s tick), channelService (slug+directory), stateMachine, maintenance (15m + 5m sweep + timers), runtime (pino + lock), constants
 src/ops/           metrics (MetricsRegistry + HTTP), history (SQLite), systemd (unit gen), webhooks
 src/state/         authStore, cookieStore, deviceStore, sessionState
 src/cli/           index + 14 commands (run, auth, status, config, games, doctor, healthcheck, service, logs, history, metrics, watch, drops, hooks/export, calendar/optimize/simulate, rules)
@@ -63,3 +63,5 @@ Spade payload: `game`, `game_id`, `client_time`, `is_live`, `minutes_logged`, `d
 ---
 
 *Technical parity notes reference the original Python implementation where helpful, but this codebase stands alone. See [[Development]] for how we track upstream hash rotations.*
+
+*Last synced: 0.6.2 — 2026-08-10*

@@ -101,4 +101,4 @@ Same Twitch account → same inventory and campaign set — `tdm games` should m
 | Device polling times out | Re-run `login --no-open` — codes expire in ~5 min. |
 | `CaptchaRequired` / 400 on inventory | Transient Twitch — auto backoff per game; check [[Troubleshooting#gql-400]]. |
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

@@ -42,4 +42,4 @@ Run separate OS users or containers, each with its own `~/.config/tdm/` (XDG per
 **Where is the code / how accurate is this wiki?**
 Main repo: [vocino/TwitchDropsMiner-CLI](https://github.com/vocino/TwitchDropsMiner-CLI). This wiki is rebuilt from that repo on each release — footer shows the last sync. If wiki and repo disagree, the repo is the source of truth — open an issue.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

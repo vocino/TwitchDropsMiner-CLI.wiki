@@ -108,4 +108,4 @@ Dirs should be `700`, files `600`. Never `sudo tdm` unless you installed a syste
 
 Open an issue at [vocino/TwitchDropsMiner-CLI](https://github.com/vocino/TwitchDropsMiner-CLI/issues) with: `tdm doctor --json` (redacted), `tdm status --json`, `journalctl --user -u tdm -n 100 --no-pager`, and `tdm drops --json` tail. Never paste `--show-secrets` output.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

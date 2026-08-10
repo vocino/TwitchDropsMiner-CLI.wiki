@@ -82,4 +82,4 @@ Remove the override after the next CLI release that bakes the new hash: `tdm con
 
 `tdm config path` creates the dir `700` if missing. Never commit these files — `.gitignore` covers them.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

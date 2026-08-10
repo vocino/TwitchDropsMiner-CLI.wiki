@@ -118,4 +118,4 @@ Webhooks (`config.webhooks.*`) fire on claim/progress/channel-switch/error — U
 
 `tdm doctor --json` also exposes parity and stale-state warnings.
 
-*Last synced: 0.6.1 — 2026-08-06*
+*Last synced: 0.6.2 — 2026-08-10*

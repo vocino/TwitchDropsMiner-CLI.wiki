@@ -362,4 +362,4 @@ Related: [[Observability]], [[Installation#verify-the-install]]
 
 ---
 
-*Last synced: 0.6.1 — 2026-08-07*
+*Last synced: 0.6.2 — 2026-08-10*
