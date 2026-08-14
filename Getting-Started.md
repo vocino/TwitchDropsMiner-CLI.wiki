@@ -1,20 +1,33 @@
 # Getting Started
 
-From install to farming in a few minutes.
+From install to farming in a few minutes — Docker or npm.
 
 ## 1. Install
 
+Docker — no Node on host (homelab / NAS recommended):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
+docker compose run --rm tdm auth login --no-open
+docker compose up -d
+docker compose logs -f
+```
+
+npm:
+
 ```bash
 npm install -g twitchdropsminer-cli
-tdm --version          # 0.6.2
+tdm --version          # 0.6.3
 tdm doctor             # env + auth + GQL sanity — run this first
 ```
 
-Requires Node `>=22.14.0`. No Python, no GUI. See [[Installation]] for Pi / Docker / from-source.
+Requires Node `>=22.14.0` for npm path, none for Docker. No Python, no GUI. See [[Installation]] for Pi / from-source / updating.
 
 ## 2. Log in (headless)
 
 Your server has no browser — device-code flow handles it:
+
+npm:
 
 ```bash
 tdm auth login --no-open
@@ -23,11 +36,19 @@ tdm auth login --no-open
 # interval=5
 ```
 
+Docker:
+
+```bash
+docker compose run --rm tdm auth login --no-open
+# same URL/code — enter on another device
+```
+
 Open the URL **on another device** (phone/laptop already logged into Twitch), enter the code, authorize, then on the server:
 
 ```bash
 tdm auth validate        # Remote validation — prints user id on success
-tdm auth export          # redacted env dump; --show-secrets to reveal
+# Docker:
+docker compose exec tdm auth validate
 ```
 
 No browser on the server is ever opened. Alternatives: `tdm auth import --token-file`, `tdm auth import-cookie --cookie-file`. Details: [[Authentication]].
@@ -40,7 +61,8 @@ The miner only watches games you explicitly list. List what Twitch offers **your
 
 ```bash
 tdm games
-tdm games --json | jq   # structured, exact names in .[].name
+# Docker:
+docker compose exec tdm games
 ```
 
 Copy an **exact name** and add it:
@@ -65,21 +87,31 @@ Tuning: `priorityMode` (`priority_only` | `ending_soonest` | `low_avbl_first`), 
 
 ```bash
 tdm run --dry-run --verbose   # logs “Would send watch / Would claim”, no POST
+# Docker: docker compose exec tdm run --dry-run --verbose
 # stop with Ctrl+C
 tdm run --verbose             # live — sends spade beacons + claims
 ```
 
 What you should see in verbose: inventory fetch, wanted games, channel fetch, selected channel, `Watch tick sent`, PubSub connected. See [[Running-the-Miner]].
 
-**Stopping:** `Ctrl+C` (SIGINT) or `tdm service stop` / `systemctl --user stop tdm` (SIGTERM) — graceful, removes lock. Only `rm ~/.local/state/tdm/lock.file` if the process was `kill -9` / crashed / power-loss (stale lock). See [[Troubleshooting#stale-lock]].
+**Stopping:** `Ctrl+C` (SIGINT) or `tdm service stop` / `systemctl --user stop tdm` (SIGTERM) — graceful, removes lock. Docker: `docker compose down`. Only `rm ~/.local/state/tdm/lock.file` if the process was `kill -9` / crashed / power-loss (stale lock). See [[Troubleshooting#stale-lock]].
 
 ## 5. Stay alive after SSH closes
+
+npm service:
 
 ```bash
 tdm service install --user --autostart   # writes ~/.config/systemd/user/tdm.service
 tdm service start
 tdm service status
 tdm logs --follow
+```
+
+Docker:
+
+```bash
+docker compose up -d   # restart: unless-stopped
+docker compose logs -f
 # Metrics while running:
 curl -s http://127.0.0.1:9098/health | jq   # if run with --metrics-port 9098
 ```
@@ -89,7 +121,7 @@ Want Prometheus / Glance / Discord ping on claim? See [[Service-Mode]] and [[Hom
 ## 6. Check you are progressing
 
 - Browser → [Twitch Drops Inventory](https://www.twitch.tv/drops/inventory) (same account) → minutes should tick up within 2–3 minutes.
-- `tdm drops` — claimable, remaining, preconditions.
+- `tdm drops` / `docker compose exec tdm drops` — claimable, remaining, preconditions.
 - `tdm status --json | jq` — watching channel, session age.
 - `tdm history --summary` — per game/channel tick totals.
 
@@ -102,4 +134,4 @@ Validation playbook: [[Development]] / repo `docs/ops/drops-validation.md`.
 - Watch dashboards — [[Observability]]
 - Optimize order — [[Strategy-Engine]]
 
-*Last synced: 0.6.2 — 2026-08-10*
+*Last synced: 0.6.3 — 2026-08-14 — adds Docker quickstart*

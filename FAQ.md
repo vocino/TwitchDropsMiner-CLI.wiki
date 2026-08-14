@@ -31,7 +31,17 @@ Auto-claimed via `ClaimDrop` GQL when eligible, within the 24h post-campaign win
 `tdm config set proxy 'http://user:pass@host:port'` — Undici `ProxyAgent` for HTTP/GQL; WS proxy via `https-proxy-agent` if installed. See [[Configuration]].
 
 **Docker?**
-No official image yet — `node:24-slim`, `npm ci && npm run build`, `ENTRYPOINT ["node","dist/cli/index.js","run"]`, mount `~/.config/tdm` and `~/.local/state/tdm` as volumes, expose `9098` if you want metrics.
+Official image `ghcr.io/vocino/twitchdropsminer-cli:latest`, multi-arch amd64/arm64, `linux/arm64` works on Pi. `docker-compose.yml` in repo root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
+docker compose run --rm tdm auth login --no-open
+docker compose up -d
+docker compose logs -f
+# update: docker compose pull && docker compose up -d
+```
+
+Mounts `tdm-config` → `/home/node/.config/tdm` and `tdm-state` → `/home/node/.local/state/tdm`. Expose `9098` via `tdm run --metrics-port 9098 --metrics-host 0.0.0.0` if you want `/health`.
 
 **Node version?**
 `>=22.14.0` (engines). 24 recommended for provenance.
@@ -42,4 +52,4 @@ Run separate OS users or containers, each with its own `~/.config/tdm/` (XDG per
 **Where is the code / how accurate is this wiki?**
 Main repo: [vocino/TwitchDropsMiner-CLI](https://github.com/vocino/TwitchDropsMiner-CLI). This wiki is rebuilt from that repo on each release — footer shows the last sync. If wiki and repo disagree, the repo is the source of truth — open an issue.
 
-*Last synced: 0.6.2 — 2026-08-10*
+*Last synced: 0.6.3 — 2026-08-14 — adds Docker official*

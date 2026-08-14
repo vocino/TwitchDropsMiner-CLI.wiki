@@ -1,12 +1,22 @@
 # TwitchDropsMiner-CLI Wiki
 
-Headless, npm-installable CLI that mines Twitch Drops on a server. No browser, no GPU, no video stream.
+Headless CLI that mines Twitch Drops on a server. No browser, no GPU, no video stream. Docker or npm.
 
-**Current:** `0.6.2` · Node `>=22.14.0` · GQL synced `2026-07-30` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
+**Current:** `0.6.3` · Node `>=22.14.0` (npm) / no Node for Docker · GQL synced `2026-07-30` · Docker `ghcr.io/vocino/twitchdropsminer-cli:latest` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
 
 ---
 
 ### Quick start
+
+Docker — no Node:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
+docker compose run --rm tdm auth login --no-open
+docker compose up -d
+```
+
+npm:
 
 ```bash
 npm install -g twitchdropsminer-cli
@@ -17,7 +27,7 @@ tdm games --add "Overwatch"  # exact name from the list
 tdm run --verbose            # watch the logs tick
 ```
 
-Leave it running or install as a service: `tdm service install --user --autostart && tdm service start`
+Leave it running: Docker `restart: unless-stopped` or npm `tdm service install --user --autostart && tdm service start`
 
 ---
 
@@ -25,7 +35,7 @@ Leave it running or install as a service: `tdm service install --user --autostar
 
 | You want to… | Read |
 |---|---|
-| Install on a headless box / Pi / NAS / VPS | [[Installation]] |
+| Install on a headless box / Pi / NAS / VPS / Docker | [[Installation]] |
 | Log in without a browser on the server | [[Authentication]] |
 | Pick games, priority, proxy, hashes | [[Configuration]] |
 | Understand what `tdm run` actually does | [[Running-the-Miner]] |
@@ -51,4 +61,4 @@ It fetches your inventory, filters to your `priority` games, finds live channels
 
 Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use — different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
 
-*Last synced: 0.6.2 — 2026-08-10*
+*Last synced: 0.6.3 — 2026-08-14 — adds Docker official*
