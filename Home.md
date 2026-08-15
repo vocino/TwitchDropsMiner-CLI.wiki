@@ -2,7 +2,7 @@
 
 Headless CLI that mines Twitch Drops on a server. No browser, no GPU, no video stream. Docker or npm.
 
-**Current:** `0.6.3` · Node `>=22.14.0` (npm) / no Node for Docker · GQL synced `2026-07-30` · Docker `ghcr.io/vocino/twitchdropsminer-cli:latest` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
+Current: `0.6.3` · Node `>=22.14.0` (npm) / no Node for Docker · GQL synced `2026-07-30` · Docker `ghcr.io/vocino/twitchdropsminer-cli:latest` · [npm](https://www.npmjs.com/package/twitchdropsminer-cli) · [Main README](https://github.com/vocino/TwitchDropsMiner-CLI#readme)
 
 ---
 
@@ -29,7 +29,6 @@ tdm run --verbose            # watch the logs tick
 
 Leave it running: Docker `restart: unless-stopped` or npm `tdm service install --user --autostart && tdm service start`
 
----
 
 ### Where to go next
 
@@ -49,7 +48,6 @@ Leave it running: Docker `restart: unless-stopped` or npm `tdm service install -
 | Quick answers | [[FAQ]] |
 | See every command, flags, examples | [[CLI-Reference]] |
 
----
 
 ### How it works
 
@@ -59,6 +57,6 @@ It fetches your inventory, filters to your `priority` games, finds live channels
 
 ### Credits
 
-Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use — different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
+Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use - different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
 
 *Last synced: 0.6.3 — 2026-08-14 — adds Docker official*

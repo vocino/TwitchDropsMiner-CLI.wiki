@@ -12,11 +12,11 @@ tdm drops --json | jq | head -80
 
 ## Stale lock
 
-**Symptom:** `Another tdm instance appears to be running` and no miner is running.
+Symptom: `Another tdm instance appears to be running` and no miner is running.
 
-**Cause:** `kill -9`, crash, or power-loss — `SIGINT`/`SIGTERM` handler never cleared `~/.local/state/tdm/lock.file`.
+Cause: `kill -9`, crash, or power-loss — `SIGINT`/`SIGTERM` handler never cleared `~/.local/state/tdm/lock.file`.
 
-**Fix:**
+Fix:
 
 ```bash
 # Linux/macOS
@@ -57,7 +57,7 @@ tdm doctor --json | jq .checks
 
 Device codes expire in ~5 min — re-run `login --no-open` if polling timed out.
 
-## GQL hash rotation — Inventory 400 / twitchGql 400
+## GQL hash rotation
 
 Twitch rotates GQL persisted hashes (symptom: `doctor` `twitchGql 400`, `inventoryFetch 400`).
 
@@ -92,7 +92,7 @@ Track at: [[Configuration#gql-hash-overrides]] and `docs/parity.md`.
 
 - Twitch can delay 2–3 min — refresh [Inventory](https://www.twitch.tv/drops/inventory).
 - Confirm you are watching a drops-enabled channel for a wanted game (`tdm status --json` → `watchingChannelLogin` + `watchingGame`).
-- Confirm the drop’s preconditions are met (`tdm drops` → `precondMet` / `preconditionDropIds`).
+- Confirm the drop's preconditions are met (`tdm drops` → `precondMet` / `preconditionDropIds`).
 
 ## File / permission issues
 
@@ -102,7 +102,7 @@ tdm config path; tdm history --paths
 tdm config validate
 ```
 
-Dirs should be `700`, files `600`. Never `sudo tdm` unless you installed a system unit — it writes root-owned files your user can’t read.
+Dirs should be `700`, files `600`. Never `sudo tdm` unless you installed a system unit — it writes root-owned files your user can't read.
 
 ## Getting help
 
