@@ -13,7 +13,7 @@ How the CLI works under the hood — module map, GQL ops, PubSub pool, inventory
 ```
 src/auth/          deviceAuth, sessionManager, cookieImport, tokenImport, validate
 src/config/        schema (zod), store (XDG load/save, 600)
-src/integrations/  gqlClient, gqlOperations (11 ops + hashes), httpClient, twitchPubSub (pool), twitchSpade (beacon)
+src/integrations/  gqlClient, gqlOperations (12 ops + hashes), httpClient, twitchPubSub (pool), twitchSpade (beacon)
 src/domain/        inventory (preconditionsMet, baseEarnConditions, canEarnWithin), channel
 src/core/          miner (orchestrator), watchLoop (59s tick), channelService (slug+directory), stateMachine, maintenance (15m + 5m sweep + timers), runtime (pino + lock), constants
 src/ops/           metrics (MetricsRegistry + HTTP), history (SQLite), systemd (unit gen), webhooks
@@ -21,7 +21,7 @@ src/state/         authStore, cookieStore, deviceStore, sessionState
 src/cli/           index + 14 commands (run, auth, status, config, games, doctor, healthcheck, service, logs, history, metrics, watch, drops, hooks/export, calendar/optimize/simulate, rules)
 ```
 
-## GQL operations (11, synced 2026-07-30)
+## GQL operations (12, synced 2026-07-30)
 
 | Op | Hash prefix | File | Purpose |
 |---|---|---|---|

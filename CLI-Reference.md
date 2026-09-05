@@ -60,7 +60,7 @@ tdm doctor
 tdm doctor --json | jq
 ```
 
-Checks: Node `>=22.14.0`, auth present, token remote validate (unless `--local-only` downstream via `auth validate`), GQL hash override shape, proxy URL, 11 GQL ops present, parity `MAX_CHANNELS=199`, lock.file, config zod parse.
+Checks: Node `>=22.14.0`, auth present, token remote validate (unless `--local-only` downstream via `auth validate`), GQL hash override shape, proxy URL, 12 GQL ops present, parity `MAX_CHANNELS=199`, lock.file, config zod parse.
 
 Exits `1` on issues. Use in CI / install scripts / `tdm-auto-update` probes.
 
