@@ -60,3 +60,5 @@ It fetches your inventory, filters to your `priority` games, finds live channels
 Original idea from [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner). This project is an independent TypeScript rewrite for headless / server use - different codebase, same concept. Upstream parity details live in [[Architecture]] and [[Development]].
 
 *Last synced: 0.6.3 — 2026-08-14 — adds Docker official*
+
+If the miner earns its keep, [sponsor the project](https://github.com/sponsors/vocino).
