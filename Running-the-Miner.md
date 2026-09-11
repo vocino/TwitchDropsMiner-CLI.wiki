@@ -16,7 +16,7 @@ tdm run --metrics-port 9098 --metrics-host 0.0.0.0   # expose observability
 
 ```
 1  Inventory (GQL `Inventory` 8337eb..) → in-progress campaigns + drop chains
-2  ViewerDropsDashboard (d9cae7..) → full campaign list for your account
+2  ViewerDropsDashboard (c16bb8..) → full campaign list for your account
 3  Filter wanted games = priority ∩ active ∩ not excluded, ordered by priorityMode
 4  Per wanted game: DirectoryPage_Game (86bcce..) — live channels, dropsEnabled, ACL-bonus sorted
      └─ concurrency = channelFetchConcurrency (default 4), limit 30 per game

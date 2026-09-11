@@ -21,12 +21,12 @@ src/state/         authStore, cookieStore, deviceStore, sessionState
 src/cli/           index + 14 commands (run, auth, status, config, games, doctor, healthcheck, service, logs, history, metrics, watch, drops, hooks/export, calendar/optimize/simulate, rules)
 ```
 
-## GQL operations (12, synced 2026-07-30)
+## GQL operations (12, synced 2026-09-07)
 
 | Op | Hash prefix | File | Purpose |
 |---|---|---|---|
 | Inventory | `8337eb…` | `gqlOperations.ts` | In-progress drops for your account |
-| ViewerDropsDashboard (Campaigns) | `d9cae7…` | `campaigns` | All campaigns for the account |
+| ViewerDropsDashboard (Campaigns) | `c16bb8…` | `campaigns` | All campaigns for the account |
 | DirectoryPage_Game | `86bcce…` | `directory` | Live channels for a game (`limit 30, imageWidth 50, includeCostreaming false, SUB_ONLY_LIVE, RELEVANCE, JIRA-VXP-2397`) |
 | DirectoryGameRedirect (SlugRedirect) | `1f0300…` | `slug` | Canonical game slug (not naive lowercasing) |
 | VideoPlayerStreamInfoOverlayChannel (GetStreamInfo) | `198492…` | `streamInfo` | Real `broadcast_id` for spade |
@@ -36,6 +36,7 @@ src/cli/           index + 14 commands (run, auth, status, config, games, doctor
 | DropsPage_ClaimDropRewards (ClaimDrop) | `a455de…` | `claim` | Auto-claim eligible drops |
 | DropCampaignDetails | `039277…` | `campaignDetails` | Campaign detail enrichment |
 | ChannelPointsContext | `374314…` | `channelPoints` | Aux (parity, not used for points) |
+| ClaimCommunityPoints | `46aaee…` | `claimCommunityPoints` | Aux (upstream parity) |
 
 Hashes pinned in `src/integrations/gqlOperations.ts`; overrides via `config.gqlHashOverrides` when Twitch rotates them. Upstream reference for hash origins: DevilXD `TwitchDropsMiner/constants.py` — daily `tdm-dev-loop` fetches upstream to `/tmp/upstream-pyminer` for comparison.
 
