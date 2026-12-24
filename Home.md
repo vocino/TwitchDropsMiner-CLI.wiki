@@ -12,7 +12,7 @@ Docker — no Node:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
-docker compose run --rm tdm auth login --no-open
+docker compose run --rm -it tdm auth login
 docker compose up -d
 ```
 
@@ -20,7 +20,7 @@ npm:
 
 ```bash
 npm install -g twitchdropsminer-cli
-tdm auth login --no-open     # prints URL + code — enter on another device
+tdm auth login               # prints a login URL, paste the redirect back
 tdm auth validate
 tdm games                    # list games with active Drops for your account
 tdm games --add "Overwatch"  # exact name from the list
@@ -51,7 +51,7 @@ Leave it running: Docker `restart: unless-stopped` or npm `tdm service install -
 
 ### How it works
 
-It fetches your inventory, filters to your `priority` games, finds live channels per game, picks the best one, then sends minute-watched beacons to Twitch spade (no video). PubSub + `CurrentDrop` keep progress fresh. When a drop is eligible it claims it (24h window). Inventory refreshes every 15 min, with a 5-min claim sweep and campaign timers in between. [[Running-the-Miner]] and [[Architecture]] have the details.
+It fetches your inventory, filters to your `priority` games, finds live channels per game, picks the best one, then sends playlist HEAD watch ticks every 20 seconds (no video data downloaded). PubSub + `CurrentDrop` keep progress fresh. When a drop is eligible it claims it (24h window). Inventory refreshes every 15 min, with a 5-min claim sweep and campaign timers in between. [[Running-the-Miner]] and [[Architecture]] have the details.
 
 ---
 

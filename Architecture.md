@@ -1,6 +1,6 @@
 # Architecture
 
-How the CLI works under the hood — module map, GQL ops, PubSub pool, inventory chains, spade beacons.
+How the CLI works under the hood — module map, GQL ops, PubSub pool, inventory chains, playlist watch ticks.
 
 ## Stack
 
@@ -11,11 +11,11 @@ How the CLI works under the hood — module map, GQL ops, PubSub pool, inventory
 ## Module map
 
 ```
-src/auth/          deviceAuth, sessionManager, cookieImport, tokenImport, validate
+src/auth/          browserLogin, deviceAuth (legacy), sessionManager, cookieImport, tokenImport, validate
 src/config/        schema (zod), store (XDG load/save, 600)
-src/integrations/  gqlClient, gqlOperations (12 ops + hashes), httpClient, twitchPubSub (pool), twitchSpade (beacon)
+src/integrations/  gqlClient, gqlOperations (12 ops + hashes), httpClient, twitchPubSub (pool), twitchPlaylist (watch)
 src/domain/        inventory (preconditionsMet, baseEarnConditions, canEarnWithin), channel
-src/core/          miner (orchestrator), watchLoop (59s tick), channelService (slug+directory), stateMachine, maintenance (15m + 5m sweep + timers), runtime (pino + lock), constants
+src/core/          miner (orchestrator), watchLoop (20s tick), channelService (slug+directory), stateMachine, maintenance (15m + 5m sweep + timers), runtime (pino + lock), constants
 src/ops/           metrics (MetricsRegistry + HTTP), history (SQLite), systemd (unit gen), webhooks
 src/state/         authStore, cookieStore, deviceStore, sessionState
 src/cli/           index + 14 commands (run, auth, status, config, games, doctor, healthcheck, service, logs, history, metrics, watch, drops, hooks/export, calendar/optimize/simulate, rules)
@@ -29,8 +29,8 @@ src/cli/           index + 14 commands (run, auth, status, config, games, doctor
 | ViewerDropsDashboard (Campaigns) | `c16bb8…` | `campaigns` | All campaigns for the account |
 | DirectoryPage_Game | `86bcce…` | `directory` | Live channels for a game (`limit 30, imageWidth 50, includeCostreaming false, SUB_ONLY_LIVE, RELEVANCE, JIRA-VXP-2397`) |
 | DirectoryGameRedirect (SlugRedirect) | `1f0300…` | `slug` | Canonical game slug (not naive lowercasing) |
-| VideoPlayerStreamInfoOverlayChannel (GetStreamInfo) | `198492…` | `streamInfo` | Real `broadcast_id` for spade |
-| PlaybackAccessToken | `ed230a…` | `playback` | HLS token (available, not required for beacons) |
+| VideoPlayerStreamInfoOverlayChannel (GetStreamInfo) | `198492…` | `streamInfo` | Stream info (aux, upstream parity) |
+| PlaybackAccessToken | `ed230a…` | `playback` | Playback token for playlist watch ticks |
 | DropsHighlightService_AvailableDrops | `782dad…` | `availableDrops` | Strict per-channel drop match (optional, `availableDropsCheck`) |
 | DropCurrentSessionContext (CurrentDrop) | `4d06b7…` | `currentDrop` | PubSub fallback freshness |
 | DropsPage_ClaimDropRewards (ClaimDrop) | `a455de…` | `claim` | Auto-claim eligible drops |
@@ -57,12 +57,25 @@ CLI `src/integrations/twitchPubSub.ts` shards into `SingleSocket` instances — 
 
 Special games `SPECIAL_GAME_IDS = {509663, 509672}` (IRL — `src/core/constants.ts:isSpecialGameId`) can earn watching **any** game.
 
-## Spade beacon
+## Playlist watch tick
 
-Spade payload: `game`, `game_id`, `client_time`, `is_live`, `minutes_logged`, `device_id` (20 char hex), `browser_id` (HMAC), `hours_watched` cycle. 59s tick, no video. Endpoint `https://spade.twitch.tv/track` with `X-Device-Id`.
+Twitch stopped counting Spade minute-watched beacons in October 2026.
+Upstream DevilXD switched mining to playlist HEAD requests on
+2026-10-09 (`f693b0c`), and TDM 0.7.0 ports that method
+(`src/integrations/twitchPlaylist.ts`):
+
+1. `PlaybackAccessToken` GQL for the channel login.
+2. Usher master playlist (`usher.ttvnw.net/api/channel/hls/<login>.m3u8`),
+   pick the last URL, which is the lowest quality stream.
+3. Every 20 seconds, fetch the chunk playlist and HEAD every chunk URL
+   in it. A tick counts only if every HEAD returns 200.
+
+No video data is downloaded. The stream URL is cached per
+login+broadcast and cleared on a failed tick so the next tick refetches
+a fresh playback token.
 
 ---
 
 *Technical parity notes reference the original Python implementation where helpful, but this codebase stands alone. See [[Development]] for how we track upstream hash rotations.*
 
-*Last synced: 0.6.2 — 2026-08-10*
+*Last synced: 0.7.0, 2026-12-24*

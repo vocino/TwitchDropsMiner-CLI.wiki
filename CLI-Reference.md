@@ -17,19 +17,19 @@ Complete command surface for `tdm` — grouped by workflow. This page is auto-ge
 
 ### `tdm run` — the miner
 
-Core loop: Inventory → filter wanted games → GameDirectory per game → pick channel → spade beacons → PubSub + CurrentDrop → ClaimDrop. No video.
+Core loop: Inventory → filter wanted games → GameDirectory per game → pick channel → playlist watch ticks → PubSub + CurrentDrop → ClaimDrop. No video.
 
 ```bash
 tdm run
 tdm run --verbose
-tdm run --dry-run --verbose     # no spade POST, no claim — fetch only
+tdm run --dry-run --verbose     # no playlist HEAD, no claim, fetch only
 tdm run --no-lock               # skip stale-lock guard (after kill -9)
 tdm run --metrics-port 9098 --metrics-host 0.0.0.0
 ```
 
 Options:
 
-- `-v, --verbose` — debug payloads (GQL vars, spade body)
+- `-v, --verbose` — debug payloads (GQL vars, watch ticks)
 - `--dry-run` — log intended actions, still fetches inventory/campaigns/channels, still connects PubSub read-only
 - `--no-lock` — skip `~/.local/state/tdm/lock.file` guard
 - `--metrics-port <port>` — expose `/health`, `/status`, `/drops`, `/metrics` (see [[Observability]])
@@ -73,7 +73,8 @@ Related: [[Installation]], [[Troubleshooting]], [[Development#auto-update-homela
 All auth subcommands: `tdm auth <sub> --help`. See [[Authentication]].
 
 ```bash
-tdm auth login --no-open          # recommended — prints URL + code
+tdm auth login                    # recommended: prints a login URL, paste the redirect back
+tdm auth login --device           # legacy device-code flow, bring your own app
 tdm auth validate
 tdm auth validate --local-only
 tdm auth import --token "auth-token=XXX"
@@ -85,13 +86,15 @@ tdm auth export --format json --show-secrets
 tdm auth logout                   # clear ~/.config/tdm/auth.json
 ```
 
-### `login` — device-code flow (headless-friendly)
+### `login` — browser flow (headless-friendly)
 
-Prints `verification_uri=https://www.twitch.tv/activate`, `user_code=ABCD-EFGH`, `interval`, `expires_in`. Open URI on another device logged into Twitch, enter code, CLI polls `https://id.twitch.tv/oauth2/device` and stores `accessToken`.
+Prints a `twitch.tv/login` URL. Open it in any browser, log in, copy the full address you land on (it contains `#access_token=`), and paste it back into the terminal. The token is validated before it is stored. This matches upstream DevilXD since 2026-10-26, after Twitch killed device-code authorization for the first-party clients.
+
+`login --device` keeps the legacy device-code flow: prints `verification_uri`, `user_code`, `interval`, `expires_in`, and polls `https://id.twitch.tv/oauth2/device`. It needs your own Twitch app and its tokens resolve as anonymous on drops endpoints.
 
 ### `import` — raw token
 
-Accepts `auth-token=...` or raw value. Use `--token-file` for safer handling.
+Accepts an auth-token pair, a raw token, or a full browser redirect URL with an access_token fragment.
 
 ### `import-cookie` — cookies
 

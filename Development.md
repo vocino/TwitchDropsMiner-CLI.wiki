@@ -13,7 +13,7 @@ npx tdm run --dry-run --verbose
 ```
 
 - Node `>=22.14.0` (engines). Provenance needs this floor.
-- Upstream ref: `https://github.com/DevilXD/TwitchDropsMiner` - hashes + `SPECIAL_GAME_IDS` + spade shape compared via daily fetch to `/tmp/upstream-pyminer` for drift detection.
+- Upstream ref: `https://github.com/DevilXD/TwitchDropsMiner` - hashes + `SPECIAL_GAME_IDS` + playlist watch shape compared via daily fetch to `/tmp/upstream-pyminer` for drift detection.
 
 ## Branch & commits
 
@@ -31,7 +31,7 @@ node --test dist/tests/index.js           # run directly
 node --test dist/tests/parity/*.js        # parity only
 ```
 
-Units at `src/tests/unit`, parity at `src/tests/parity`, integration at `src/tests/integration`. Parity tests pin spade payload shape, inventory chains, `MAX_CHANNELS=199`, and GQL hash expectations.
+Units at `src/tests/unit`, parity at `src/tests/parity`, integration at `src/tests/integration`. Parity tests pin playlist parsing, inventory chains, `MAX_CHANNELS=199`, and GQL hash expectations.
 
 ## Version & publish
 

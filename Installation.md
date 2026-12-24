@@ -3,7 +3,7 @@
 ## Requirements
 
 - **Node** `>=22.14.0` for npm / from-source installs (engines field, provenance needs >=22.14, 24 recommended). Docker image already includes Node 22.
-- Outbound **HTTPS** (`https://gql.twitch.tv`, `https://id.twitch.tv`, `https://spade.twitch.tv`) and **WSS** (`wss://pubsub-edge.twitch.tv`)
+- Outbound **HTTPS** (`https://gql.twitch.tv`, `https://id.twitch.tv`, `https://usher.ttvnw.net`, Twitch CDN chunk hosts) and **WSS** (`wss://pubsub-edge.twitch.tv`)
 - ~30 MB disk + ~60 MB RAM while running; SQLite at `~/.local/state/tdm/history.db` (WAL). Docker uses two named volumes for the same paths.
 
 ## Docker — no Node on host (recommended for homelab / NAS / VPS)
@@ -12,7 +12,7 @@ Official image `ghcr.io/vocino/twitchdropsminer-cli:latest`, multi-arch `linux/a
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
-docker compose run --rm tdm auth login --no-open   # prints URL + code, enter on phone
+docker compose run --rm -it tdm auth login   # prints a login URL, paste the redirect back
 docker compose up -d
 docker compose logs -f
 ```
@@ -28,7 +28,7 @@ docker run -d --name tdm --restart unless-stopped \
   ghcr.io/vocino/twitchdropsminer-cli:latest
 
 # first auth (one-off, same volumes):
-docker run -it --rm -v tdm-config:/home/node/.config/tdm -v tdm-state:/home/node/.local/state/tdm ghcr.io/vocino/twitchdropsminer-cli:latest auth login --no-open
+docker run -it --rm -v tdm-config:/home/node/.config/tdm -v tdm-state:/home/node/.local/state/tdm ghcr.io/vocino/twitchdropsminer-cli:latest auth login
 ```
 
 ## From npm (recommended if you have Node)

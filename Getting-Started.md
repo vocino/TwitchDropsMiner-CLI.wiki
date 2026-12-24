@@ -8,7 +8,7 @@ Docker — no Node on host (homelab / NAS recommended):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
-docker compose run --rm tdm auth login --no-open
+docker compose run --rm -it tdm auth login
 docker compose up -d
 docker compose logs -f
 ```
@@ -17,7 +17,7 @@ npm:
 
 ```bash
 npm install -g twitchdropsminer-cli
-tdm --version          # 0.6.3
+tdm --version          # 0.7.0
 tdm doctor             # env + auth + GQL sanity — run this first
 ```
 
@@ -25,35 +25,35 @@ Requires Node `>=22.14.0` for npm path, none for Docker. No Python, no GUI. See 
 
 ## 2. Log in (headless)
 
-Your server has no browser — device-code flow handles it:
+Your server needs no browser. Twitch killed device-code login in
+October 2026, so TDM prints a login URL and you paste the result back:
 
 npm:
 
 ```bash
-tdm auth login --no-open
-# verification_uri=https://www.twitch.tv/activate
-# user_code=ABCD-EFGH
-# interval=5
+tdm auth login
+# prints a twitch.tv/login URL
+# open it in any browser, log in, copy the full address you land on
+# (it contains #access_token=) and paste it into the terminal
 ```
 
-Docker:
+Docker (note `-it`, the paste needs stdin):
 
 ```bash
-docker compose run --rm tdm auth login --no-open
-# same URL/code — enter on another device
+docker compose run --rm -it tdm auth login
 ```
 
-Open the URL **on another device** (phone/laptop already logged into Twitch), enter the code, authorize, then on the server:
+Then validate:
 
 ```bash
-tdm auth validate        # Remote validation — prints user id on success
+tdm auth validate        # remote validation, prints user id on success
 # Docker:
 docker compose exec tdm auth validate
 ```
 
-No browser on the server is ever opened. Alternatives: `tdm auth import --token-file`, `tdm auth import-cookie --cookie-file`. Details: [[Authentication]].
+Alternatives: `tdm auth import --token-file`, `tdm auth import-cookie --cookie-file`, legacy `tdm auth login --device`. Details: [[Authentication]].
 
-Already farming with the Python GUI? You can export its `auth-token` and import it — same Twitch account, same drops. See [[Authentication#import-from-the-python-miner]].
+Already farming with the Python GUI? You can export its `auth-token` and import it. Same Twitch account, same drops. See [[Authentication#import-from-the-python-miner]].
 
 ## 3. Choose which games to mine
 
@@ -89,7 +89,7 @@ Tuning: `priorityMode` (`priority_only` | `ending_soonest` | `low_avbl_first`), 
 tdm run --dry-run --verbose   # logs “Would send watch / Would claim”, no POST
 # Docker: docker compose exec tdm run --dry-run --verbose
 # stop with Ctrl+C
-tdm run --verbose             # live — sends spade beacons + claims
+tdm run --verbose             # live: playlist watch ticks + claims
 ```
 
 What you should see in verbose: inventory fetch, wanted games, channel fetch, selected channel, `Watch tick sent`, PubSub connected. See [[Running-the-Miner]].

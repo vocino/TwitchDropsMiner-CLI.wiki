@@ -4,8 +4,8 @@
 
 ```bash
 tdm run                          # foreground, logs to stdout/stderr
-tdm run --verbose                # debug logs (spade payload, GQL vars)
-tdm run --dry-run --verbose      # no spade POST, no ClaimDrop GQL — log only
+tdm run --verbose                # debug logs (GQL vars, watch ticks)
+tdm run --dry-run --verbose      # no playlist HEAD, no ClaimDrop GQL, log only
 tdm run --no-lock                # skip stale-lock guard (recovery)
 tdm run --metrics-port 9098 --metrics-host 0.0.0.0   # expose observability
 ```
@@ -21,13 +21,13 @@ tdm run --metrics-port 9098 --metrics-host 0.0.0.0   # expose observability
 4  Per wanted game: DirectoryPage_Game (86bcce..) — live channels, dropsEnabled, ACL-bonus sorted
      └─ concurrency = channelFetchConcurrency (default 4), limit 30 per game
 5  Pick top channel (priority + viewers), refresh slug via SlugRedirect (1f0300..) when needed
-6  Beacon minute-watched → spade.twitch.tv (full payload: game, game_id, client_time, is_live, minutes_logged, …)
+6  Playlist watch tick every 20s: PlaybackAccessToken, usher master playlist, HEAD every chunk
 7  Progress via PubSub user-drop-events + CurrentDrop GQL (4d06b7..); claim via ClaimDrop GQL (a455de..)
 8  15-min inventory refresh + 5-min claimable sweep + campaign start/end timers → re-fetch + claim
    Special games (IDs 509663, 509672 — IRL) can earn watching ANY game.
 ```
 
-No video stream is ever played — only the beacon.
+No video data is ever downloaded, only playlist and chunk HEAD requests.
 
 Claims don't wait an hour anymore. Since 0.6.2 it refreshes inventory every 15 min and sweeps for claimables every 5 min. If PubSub says you hit 100% but the drop still has no instance ID, it pulls inventory immediately instead of sitting idle.
 
@@ -41,9 +41,9 @@ tdm run --dry-run --verbose
 - Logs `Would send watch tick` and `Would claim drop X` instead of POSTing.
 - PubSub still connects read-only so you can observe events.
 
-## Spade & PubSub details
+## Playlist watch & PubSub details
 
-- **Spade** payload mirrors upstream `channel.py` `gql_payload` (gzip+b64 alt available via `buildSpadeGqlPayload()`): `broadcast_id`, `channel_id`, `channel`, `client_time`, `game`, `game_id`, `is_live`, `live`, `location=channel`, `logged_in`, `minutes_logged=1`, `muted=false`, `hidden=false`, `user_id`. `broadcast_id` from directory `node.id`, escalated via `GetStreamInfo` (198492..) when higher fidelity needed; `PlaybackAccessToken` (ed230a..) available for HLS context.
+- **Playlist watch** mirrors upstream `channel.py` `send_watch` (DevilXD `f693b0c`, 2026-10-09), which replaced Spade beacons after Twitch stopped counting them. Per tick: fetch the chunk playlist for the lowest-quality stream, then HEAD every chunk URL. The playback token comes from `PlaybackAccessToken` (ed230a..) and the master playlist from `usher.ttvnw.net`. A failed tick clears the cached stream URL.
 - **PubSub** pool: `MAX_WEBSOCKETS=8`, `WS_TOPICS_LIMIT=50` → `MAX_CHANNELS=199` (`(8*50-2)/2`, base topics = `user-drop-events` + `onsite-notifications`, +2 per channel = `video-playback-by-id` + `broadcast-settings-update`). Auto-shards and shrinks. See [[Architecture]].
 
 ## Inventory / chains

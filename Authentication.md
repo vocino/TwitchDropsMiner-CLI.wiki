@@ -7,33 +7,42 @@ TDM stores auth at XDG paths with tight permissions — no upload, no sharing.
 - Device id: `~/.local/state/tdm/device.json` (32-hex `X-Device-Id` + 16-hex `Client-Session-Id`)
 - History: `~/.local/state/tdm/history.db` (node:sqlite WAL, fallback JSONL)
 
-## Device-code login (recommended, headless-friendly)
+## Browser login (recommended)
+
+Twitch killed device-code authorization for the first-party clients in
+October 2026. Upstream DevilXD switched to a browser implicit-grant flow
+on 2026-10-26 (`3f6f0ef`), and TDM does the headless version:
 
 ```bash
-tdm auth login --no-open
+tdm auth login
 ```
 
-Prints:
-
-```
-verification_uri=https://www.twitch.tv/activate
-user_code=ABCD-EFGH
-interval=5
-expires_in=300
-```
-
-1. Open `verification_uri` **on another device** already logged into Twitch.
-2. Enter `user_code`, authorize `TwitchDropsMiner`.
-3. On the server, the CLI polls `https://id.twitch.tv/oauth2/device` until you authorize, then stores `accessToken`.
+It prints a `twitch.tv/login` URL. Open it in any browser, log in, and
+you land on twitch.tv with `#access_token=` in the address bar. Paste the
+full address back into the terminal. The token is validated against
+Twitch before anything is stored, and a bad paste stores nothing.
 
 Then:
 
 ```bash
-tdm auth validate          # remote Twitch validate — prints user id
+tdm auth validate          # remote Twitch validate, prints user id
 tdm auth validate --local-only
 ```
 
-`--no-open` is the default on servers — the CLI never tries to open a local browser.
+The CLI never opens a browser on the server. `--no-open` is still
+accepted for compatibility with older scripts and does nothing.
+
+## Legacy device-code login
+
+```bash
+tdm auth login --device
+```
+
+Prints a `verification_uri` and `user_code` to enter on another device.
+This needs your own Twitch app (`tdm config set oauthClientId <id>`),
+and third-party app tokens resolve as anonymous on drops endpoints, so
+browser login is the one that mines. Keep `--device` only if you know
+you need it.
 
 ## Import an existing token
 
@@ -83,7 +92,7 @@ Same Twitch account → same inventory and campaign set — `tdm games` should m
 ## Token expiry & rotation
 
 - Validate on a schedule: `tdm auth validate` in cron or `tdm doctor` which includes an auth check.
-- On `401` / `twitchAuth 401` health, re-run `tdm auth login --no-open`.
+- On `401` / `twitchAuth 401` health, re-run `tdm auth login`.
 - Updater and `doctor --json` surface `twitchAuth` status via `validateAuthRemote()` (`src/auth/validate.ts`).
 
 ## Permissions & security
@@ -96,9 +105,9 @@ Same Twitch account → same inventory and campaign set — `tdm games` should m
 
 | Symptom | Fix |
 |---|---|
-| `No auth material found` | `tdm auth login --no-open` then `validate` |
+| `No auth material found` | `tdm auth login` then `validate` |
 | `Remote token validation failed` / 401 | Token expired — re-login. Check `tdm auth export` vs Inventory login. |
-| Device polling times out | Re-run `login --no-open` — codes expire in ~5 min. |
+| Login prompt exits with no token | Paste the full redirect address, including `#access_token=`. In Docker, run with `-it` so stdin stays open. |
 | `CaptchaRequired` / 400 on inventory | Transient Twitch — auto backoff per game; check [[Troubleshooting#gql-400]]. |
 
-*Last synced: 0.6.2 — 2026-08-10*
+*Last synced: 0.7.0, 2026-12-24*

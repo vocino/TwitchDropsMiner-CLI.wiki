@@ -1,13 +1,13 @@
 # FAQ
 
 **Do I need to stream or watch video?**
-No — TDM sends minute-watched beacons to `spade.twitch.tv` (or GQL). No video pipeline, no GPU.
+No. TDM sends playlist HEAD watch ticks, the same method upstream switched to in October 2026. No video data is downloaded, no GPU.
 
 **Will I get banned?**
-This reimplements the same GQL + spade + PubSub the upstream Python miner uses, which has been used widely. Use your own risk tolerance — Twitch ToS can change. TDM never shares credentials.
+This reimplements the same GQL + playlist watch + PubSub the upstream Python miner uses, which has been used widely. Use your own risk tolerance — Twitch ToS can change. TDM never shares credentials.
 
 **Python miner vs this CLI?**
-Upstream is Python + GUI (desktop). This is a headless TypeScript port for servers: same inventory chains, same spade payload (`game, game_id, client_time, is_live, minutes_logged`), same 199-channel pool, plus `calendar/optimize/simulate/rules`, webhooks, history DB, `/metrics`. Parity: [[Architecture]] and repo `docs/parity.md`.
+Upstream is Python + GUI (desktop). This is a headless TypeScript port for servers: same inventory chains, same playlist watch method, same 199-channel pool, plus `calendar/optimize/simulate/rules`, webhooks, history DB, `/metrics`. Parity: [[Architecture]] and repo `docs/parity.md`.
 
 **I set `priority` but nothing watches.**
 Empty or misspelled `priority` → idle. Names must exactly match `tdm games` (casing, punctuation). Link accounts at [twitch.tv/drops/campaigns](https://www.twitch.tv/drops/campaigns) so more games appear. Check [[Troubleshooting#no-channel-candidates]].
@@ -35,7 +35,7 @@ Official image `ghcr.io/vocino/twitchdropsminer-cli:latest`, multi-arch amd64/ar
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vocino/TwitchDropsMiner-CLI/main/docker-compose.yml -o docker-compose.yml
-docker compose run --rm tdm auth login --no-open
+docker compose run --rm -it tdm auth login
 docker compose up -d
 docker compose logs -f
 # update: docker compose pull && docker compose up -d

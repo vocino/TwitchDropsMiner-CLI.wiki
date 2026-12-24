@@ -50,12 +50,12 @@ Try the dry run + a single game: `tdm config set priority '["Just Chatting"]'` t
 ```bash
 tdm auth validate          # remote — should print user id
 # if 401:
-tdm auth login --no-open
+tdm auth login
 tdm auth validate
 tdm doctor --json | jq .checks
 ```
 
-Device codes expire in ~5 min — re-run `login --no-open` if polling timed out.
+If the login prompt exits with no token, paste the full redirect address including `#access_token=`. In Docker, add `-it` so stdin stays open for the paste.
 
 ## GQL hash rotation
 
@@ -77,11 +77,11 @@ tdm config set gqlHashOverrides '{}'
 
 Track at: [[Configuration#gql-hash-overrides]] and `docs/parity.md`.
 
-## Spade / watch tick failed
+## Watch tick failed
 
-- Check `tdm run --verbose` for the spade URL and the exact HTTP body / `CaptchaRequired` detection (strings `captcha`, `CF challenge`, `client blocked 5023/5027` in `src/core/watchLoop.ts`).
-- `CaptchaRequired` triggers a 5 min per-game backoff but keeps the channel — no full restart needed.
-- If every tick fails, re-validate auth and retry. Upstream parity detail: [[Architecture#spade-beacon]].
+- A tick is a chunk playlist fetch plus a HEAD request per chunk. It fails if the stream went offline (playlist 404), the playback token was rejected, or any chunk HEAD is not 200. A failed tick clears the cached stream URL, so the next tick refetches a fresh playback token.
+- Check `tdm run --verbose` for the failing step. Outbound HTTPS to `usher.ttvnw.net` and the Twitch CDN chunk hosts must be reachable, through `config.proxy` if you set one.
+- If every tick fails, re-validate auth (`tdm auth validate`) and retry. Method detail: [[Architecture#playlist-watch-tick]].
 
 ## PubSub disconnected (`pubsubConnected 0`)
 
